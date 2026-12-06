@@ -1,6 +1,3 @@
--- Doom program surface rendered inside the agent pane.
--- Settings and payload come from the separately installed thurbox-doom package.
-
 local theme = require("lib.theme")
 local widgets = require("lib.widgets")
 local settings = require("lib.settings")
@@ -99,19 +96,6 @@ local function payload(name)
 end
 
 local RESTART, RELEASE = "doom.restart", "doom.release"
-
-local function doom_available()
-  for _, entry in ipairs((thurbox and thurbox.registry and thurbox.registry.settings) or {}) do
-    if entry.mod == NAME and entry.id == "program" then
-      return true
-    end
-  end
-  return false
-end
-
--- --- settings ---------------------------------------------------------------
---
--- Settings are declared by the Doom package and read through the shared registry.
 
 local function setting(id, fallback)
   local value = settings.get(NAME, id, fallback)
@@ -460,8 +444,6 @@ local function controls_row(width)
 end
 
 local doom = {}
-
-doom.available = doom_available
 
 doom.render = function(ctx)
   -- Before the grant is relevant: with no program named there is nothing to grant

@@ -4,13 +4,13 @@ set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 cd "$REPO"
 
-for tool in luac stylua shellcheck make cc thurbox thurbox-cli tmux sqlite3 python3 ffmpeg ffprobe; do
+for tool in lua luac stylua shellcheck make cc thurbox thurbox-cli tmux sqlite3 python3 ffmpeg ffprobe; do
   command -v "$tool" >/dev/null || { echo "missing: $tool" >&2; exit 2; }
 done
 
 luac -p plugins/40_doom.lua
 stylua --check plugins/40_doom.lua
-shellcheck scripts/check.sh tests/smoke.sh tests/standalone.sh tests/demo_media.sh demo/record.sh
+shellcheck scripts/check.sh tests/smoke.sh tests/independence.sh tests/demo_media.sh demo/record.sh
 bash tests/demo_media.sh
 
 # The engine test writes this executable in the source directory. Keep any
@@ -29,4 +29,4 @@ python3 tests/graphics_output.py
 python3 tests/mouse_input.py
 python3 tests/fire_input.py
 bash tests/smoke.sh
-bash tests/standalone.sh
+bash tests/independence.sh
