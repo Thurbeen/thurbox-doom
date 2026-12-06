@@ -97,10 +97,6 @@ end
 
 local RESTART, RELEASE = "doom.restart", "doom.release"
 
--- --- settings ---------------------------------------------------------------
---
--- Settings are declared by the Doom package and read through the shared registry.
-
 local function setting(id, fallback)
   local value = settings.get(NAME, id, fallback)
   if value == nil then

@@ -106,7 +106,7 @@ Offers:
 | Actions | `doom.open`, `doom.restart`, `doom.release` |
 | Keys | F5, global, runs `doom.open`; Ctrl+Alt+R runs `doom.restart`; Ctrl+Alt+X runs `doom.release` |
 | Pill | **Doom**, runs `doom.open` |
-| Program | `command("program", ...)` runs the engine in a pane named `doom`, with `args` then the WAD |
+| Program | `command("program", ...)` runs the engine in a pane named `doom`, with `args` then the WAD; `doom.restart` and `doom.release` close it with `action = "close"` |
 | Focus | `command("focus", { text = "doom", toggle = true })` on `doom.open` |
 
 It writes no `store` key and exposes no file or CLI.
