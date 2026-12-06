@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# The Doom package installs as a settings and payload provider without claiming F5.
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 CLI=${THURBOX_CLI:-thurbox-cli}
@@ -29,4 +28,18 @@ if grep -Eqi '(^  ! |claimed by both|failed)' "$S/check.txt"; then
   cat "$S/check.txt" >&2
   exit 1
 fi
-printf 'Standalone Doom loads with F5 and no mod warnings\n'
+lua - "$S/ui/thurbox-doom/plugins/40_doom.lua" <<'LUA'
+package.preload["thurbox-doom.lib.doom"] = function()
+  return { settings = {}, render = print, on_action = print }
+end
+local pane = dofile(arg[1])
+for _, key in ipairs(pane.keys or {}) do
+  if key.key == "f5" and key.action == "doom.open" and key.scope == "global" then
+    assert(pane.focusable == true and pane.render and pane.on_action, "the doom pane is not drawable")
+    os.exit(0)
+  end
+end
+io.stderr:write("FAIL: the doom pane does not bind F5 to doom.open\n")
+os.exit(1)
+LUA
+printf 'Doom loads, binds F5 to doom.open, and has no mod warnings\n'

@@ -25,12 +25,6 @@ The pane runs a program, so it needs the `program` capability. Grant it once:
 `Ctrl+,`, then `]`, then `thurbox-doom/plugins/40_doom.lua`, then `t`. Until
 then the pane shows the command it would run and these steps.
 
-If the installed agent pane declares a `doom.open` action (a Doom tab, as in
-the closed
-[thurbox-code-review#5](https://github.com/Thurbeen/thurbox-code-review/pull/5)),
-this mod hides its own pane and supplies only the engine, the WADs and the
-settings. The grant then goes to the agent pane's file instead.
-
 ## Keys
 
 | Key | What it does |
@@ -83,6 +77,39 @@ thurbox-cli mod remove git+https://github.com/Thurbeen/thurbox-doom
   `cd engine/src && make` (it writes `engine/src/doom`) and set
   `doom.program` to its path, or to any DOOM that paints text cells and reads
   keys from stdin.
+
+## Interface
+
+The pane knows no other mod. This is everything it reads and offers, for
+anyone wiring it to something else.
+
+Reads:
+
+| Input | Shape |
+| --- | --- |
+| Setting `doom.program` | string, default empty |
+| Setting `doom.wad` | string, default `wad/doom1.wad` |
+| Setting `doom.args` | string, default `-iwad` |
+| Setting `doom.footer` | boolean, default `true` |
+| `thurbox.ui_dir` | the interface directory; paths resolve inside its `thurbox-doom/` clone |
+| `thurbox.platform.os`, `.arch` | picks `engine/bin/<os>-<arch>/doom` |
+| `thurbox.granted.program` | whether the `program` capability is granted |
+| `thurbox.commands` | the error of the last `program` ask, if any |
+| `thurbox.registry.keys` | the chord bound to `doom.restart`, for the hint |
+| `state.released` | its own flag, set by `doom.release` |
+
+Offers:
+
+| Output | Shape |
+| --- | --- |
+| Pane | `doom`, center slot, switch mode, focusable, keys go to the game |
+| Actions | `doom.open`, `doom.restart`, `doom.release` |
+| Keys | F5, global, runs `doom.open`; Ctrl+Alt+R runs `doom.restart`; Ctrl+Alt+X runs `doom.release` |
+| Pill | **Doom**, runs `doom.open` |
+| Program | `command("program", ...)` runs the engine in a pane named `doom`, with `args` then the WAD |
+| Focus | `command("focus", { text = "doom", toggle = true })` on `doom.open` |
+
+It writes no `store` key and exposes no file or CLI.
 
 ## Limits
 
