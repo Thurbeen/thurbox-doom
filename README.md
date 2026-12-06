@@ -62,7 +62,7 @@ Set these in the Interface settings tab (`Ctrl+,`), on
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `doom.program` | empty | The terminal DOOM to run. Empty runs the bundled `engine/bin/linux-x86_64/doom`. A relative path resolves inside the mod's clone. |
+| `doom.program` | empty | The terminal DOOM to run. Empty runs the bundled `engine/bin/linux-x86_64/doom`. An absolute path is used as given; a relative one resolves inside the mod's clone. |
 | `doom.wad` | `wad/doom1.wad` | The WAD, passed as the last argument. A relative path resolves inside the mod's clone. `wad/freedoom1.wad` also ships. |
 | `doom.args` | `-iwad` | Arguments before the WAD, split on spaces. The bundled engine needs `-iwad`. |
 | `doom.footer` | `true` | Show the controls row under the game. |
@@ -80,8 +80,9 @@ thurbox-cli mod remove git+https://github.com/Thurbeen/thurbox-doom
 - thurbox 3.24.0 or later.
 - The `program` capability, to run the engine in the pane.
 - Linux x86_64 for the bundled engine. On other platforms, build one with
-  `cd engine/src && make` and put it at `engine/bin/<os>-<arch>/doom`, or set
-  `doom.program` to any DOOM that paints text cells and reads keys from stdin.
+  `cd engine/src && make` (it writes `engine/src/doom`) and set
+  `doom.program` to its path, or to any DOOM that paints text cells and reads
+  keys from stdin.
 
 ## Limits
 
@@ -141,8 +142,9 @@ committed binary was compiled from, based on
 - `wad/freedoom1.wad` is Freedoom Phase 1, 0.13.0, sha256
   `7323bcc1…f9e703d`, verified against Freedoom's published `CHECKSUM`
   manifest. It is under Freedoom's **modified BSD** licence, whose terms
-  require `wad/COPYING.txt` and `wad/CREDITS.txt` to travel with it. Removing
-  them would break those terms.
+  require `wad/COPYING.txt` and `wad/CREDITS.txt` to travel with it, and
+  `wad/CREDITS-MUSIC.txt` stays with them. Removing them would break those
+  terms.
 
 So: MIT for the pane, GPL-2.0 for the engine, and for the data one open licence
 and one permission. A commercial WAD you supply yourself is your own affair.
