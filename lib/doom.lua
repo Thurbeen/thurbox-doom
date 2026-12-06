@@ -339,19 +339,20 @@ local function needs_program(ctx)
       },
     }),
     line({
-      { text = "  build it — ", style = { fg = theme.muted } },
+      { text = "  build one: ", style = { fg = theme.muted } },
       { text = "cd engine/src && make", style = { fg = theme.accent } },
-      { text = " — and drop the result in", style = { fg = theme.muted } },
+      { text = " writes ", style = { fg = theme.muted } },
+      { text = "engine/src/doom", style = { fg = theme.accent } },
+      { text = ".", style = { fg = theme.muted } },
     }),
     line({
-      { text = "  engine/bin/" .. machine .. "/doom", style = { fg = theme.accent } },
-      { text = ", or set ", style = { fg = theme.muted } },
+      { text = "  Set ", style = { fg = theme.muted } },
       { text = "doom.program", style = { fg = theme.accent } },
-      { text = " to any DOOM", style = { fg = theme.muted } },
+      { text = " to that path, or to any DOOM that paints text cells", style = { fg = theme.muted } },
     }),
     line({
       {
-        text = "  that paints text cells and reads its keys from stdin.",
+        text = "  and reads its keys from stdin.",
         style = { fg = theme.muted },
       },
     }),

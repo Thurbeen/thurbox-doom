@@ -1,19 +1,17 @@
-# This mod carries a WAD, so it is installed by CLONING it — the file-by-file
-# path decodes what it fetches as UTF-8 and would corrupt game data:
+# This mod carries WADs and an engine binary, so install it by cloning. The
+# file-by-file path decodes what it fetches as UTF-8 and would corrupt them:
 #
 #     thurbox-cli mod install git+https://github.com/Thurbeen/thurbox-doom
 #
-# The clone lands at `<interface dir>/thurbox-doom/`, keeps its `.git` (so `update`
-# is a fetch and your edits are protected), and `pane.source` below is what names
-# the entry point inside it. Failing a manifest, install takes the single `.lua`
-# under `mods/`, else under `plugins/`. The lock records the commit, which is why
-# there is nothing to checksum here.
+# The clone lands at `<interface dir>/thurbox-doom/` and keeps its `.git`, so
+# `update` is a fetch and leaves your edits alone. `pane.source` names the entry
+# point inside it. The lock records the commit, so nothing here needs a checksum.
 #
-# NOT `thurbox-cli mod install doom` — a bare name resolves into the thurbox
-# repository's own examples, which is a different, smaller pane.
+# A bare `thurbox-cli mod install doom` fails: bare names reach only the thurbox
+# repository's examples.
 #
-# The linux-x86_64 engine and two WADs ship in this clone. Other platforms can
-# set `doom.program` to a compatible terminal engine; see the README.
+# The linux-x86_64 engine and two WADs ship in this clone. On other platforms,
+# build the engine and set `doom.program`; see the README.
 name = "doom"
 description = "DOOM in a thurbox pane: a terminal engine, two WADs and the pane that runs them"
 version = "v0.8.0"

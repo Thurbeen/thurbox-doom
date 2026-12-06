@@ -3,13 +3,14 @@
 DOOM itself, built for a thurbox program pane, plus the complete source it was
 built from. **The engine is GPL-2.0** (see `LICENSE` beside this file);
 `src/vendor/zlib/` retains its own zlib license. The
-pane in `plugins/` is MIT and the WAD in `wad/` is Freedoom's modified BSD.
+pane in `plugins/` and `lib/` is MIT. The two WADs in `wad/` have their own terms:
+see [`wad/NOTICE.md`](../wad/NOTICE.md).
 
 ## What is here
 
 | Path | What |
 |---|---|
-| `bin/linux-x86_64/doom` | a statically linked binary, 1.6M, no shared libraries and no runtime |
+| `bin/linux-x86_64/doom` | a statically linked binary, 1.6 MB, no shared libraries and no runtime |
 | `src/doomgeneric_thurbox.c` | the frontend written for this pane |
 | `src/` (the rest) | [doomgeneric](https://github.com/ozkl/doomgeneric) at commit `dcb7a8d`, with one marked change (below) |
 | `src/terminal_graphics.c` | negotiated Kitty RGB and Sixel pixel renderers |
@@ -87,16 +88,18 @@ rather than a promise of reproducibility.
 ## Another platform
 
 Only `linux-x86_64` is committed, because it is the only target that could be
-built and *run* where this was written. The pane reads `thurbox.platform` and
-looks for `engine/bin/<os>-<arch>/doom`, so building for your own machine and
-dropping it there needs no configuration:
+built and *run* where this was written. The pane uses the bundled engine on that
+platform only. Anywhere else, build one:
 
 ```bash
-cd engine/src && make && mkdir -p ../bin/macos-aarch64 && cp doom ../bin/macos-aarch64/
+cd engine/src && make          # -> engine/src/doom
 ```
 
-Or point the `doom.program` setting anywhere you like — the pane frames whatever
-paints text cells and reads keys from stdin.
+Then set the `doom.program` setting to `engine/src/doom`. A relative path
+resolves inside the mod's clone. `.gitignore` lists `engine/src/doom`, so the
+build leaves the clone clean and `thurbox-cli mod update` still works.
+`doom.program` also takes any other DOOM that paints text cells and reads keys
+from stdin.
 
 ## What the frontend does differently
 
