@@ -18,12 +18,12 @@ thurbox-cli mod check
 `thurbox-cli mod update` fetches a newer version.
 
 The mod carries binary game data, so install it from git as above. A bare
-`thurbox-cli mod install doom` installs a different, smaller pane from
-thurbox's own examples.
+`thurbox-cli mod install doom` fails: bare names reach only thurbox's examples.
 
-The pane runs a program, so it needs the `program` capability. Grant it once:
-`Ctrl+,`, then `]`, then `thurbox-doom/plugins/40_doom.lua`, then `t`. Until
-then the pane shows the command it would run and these steps.
+The pane runs a program, so it declares the `program` capability. thurbox
+3.33.0 and later hold it as soon as the mod loads. On older thurbox, grant it
+once: `Ctrl+,`, then `]`, then `thurbox-doom/plugins/40_doom.lua`, then `t`.
+Until then the pane shows the command it would run and these steps.
 
 ## Keys
 
@@ -92,7 +92,7 @@ Reads:
 | Setting `doom.args` | string, default `-iwad` |
 | Setting `doom.footer` | boolean, default `true` |
 | `thurbox.ui_dir` | the interface directory; paths resolve inside its `thurbox-doom/` clone |
-| `thurbox.platform.os`, `.arch` | picks `engine/bin/<os>-<arch>/doom` |
+| `thurbox.platform.os`, `.arch` | picks the bundled engine, which ships for `linux-x86_64` only |
 | `thurbox.granted.program` | whether the `program` capability is granted |
 | `thurbox.commands` | the error of the last `program` ask, if any |
 | `thurbox.registry.keys` | the chord bound to `doom.restart`, for the hint |
@@ -132,8 +132,8 @@ Add `-cells` to force the text renderer thurbox uses.
 ## Develop
 
 - `bash scripts/check.sh` runs the gate: Lua syntax and formatting,
-  shellcheck, the demo media check, the engine and PTY input tests, and the
-  isolated mod loading tests.
+  shellcheck, the demo media check, the engine and PTY input tests, the
+  no-engine panel test, and the isolated mod loading tests.
 - `cd engine/src && make` rebuilds the engine. `engine/README.md` has its
   provenance, checksums and changes.
 
