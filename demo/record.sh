@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Record media/demo.gif: the real thurbox TUI, in its built-in Doom theme, with
-# this mod installed from the repository's COMMITTED state and F5 pressed.
+# Record demo.gif: the real thurbox TUI, in its built-in Doom theme, with this
+# mod installed from the repository's COMMITTED state and F5 pressed. The GIF
+# is written outside the repository, checked by tests/demo_media.sh, and
+# published as a release asset.
 #
 # asciinema records the pty and agg rasterises the cast. tmux presses the keys,
 # so what lands in the cast is the interface reacting to real chords; VHS
 # cannot send an F-key.
 #
-#   demo/record.sh [output.gif]
+#   demo/record.sh [output.gif]    (default: $DEMO_ROOT/demo.gif)
 #
 # Needs thurbox + thurbox-cli (THURBOX_BIN / THURBOX_CLI to pick others),
 # asciinema 3, agg, ffmpeg, ffprobe, tmux, git, sqlite3 and python3 >= 3.11.
@@ -17,7 +19,6 @@
 set -euo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-OUT=${1:-$REPO/media/demo.gif}
 TUI=${THURBOX_BIN:-thurbox}
 CLI=${THURBOX_CLI:-thurbox-cli}
 COLS=${COLS:-200}
@@ -35,6 +36,10 @@ esac
 # <data dir>/ui-control/<uuid>.sock, and a socket path has ~107 bytes.
 ROOT=${DEMO_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/tdoom}
 mkdir -p "$ROOT"
+OUT=$(realpath -m "${1:-$ROOT/demo.gif}")
+case $OUT in
+  "$REPO"/*) echo "write the demo outside the repository; it ships as a release asset" >&2; exit 2 ;;
+esac
 S=$(mktemp -d "$ROOT/s.XXXXXX")
 if (( ${#S} + 63 > 107 )); then
   echo "sandbox path $S is too long for thurbox's control socket; set DEMO_ROOT" >&2
@@ -251,3 +256,4 @@ ffmpeg -hide_banner -loglevel error -y -i "$S/full.gif" -ss "$START" -t "$CLIP_S
   -filter_complex 'fps=6,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=3' \
   "$OUT"
 ls -lh "$OUT"
+bash "$REPO/tests/demo_media.sh" "$OUT"

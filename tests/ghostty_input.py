@@ -141,4 +141,4 @@ for index, label in enumerate(['original', 'fixed']):
 filters.append('[v0][v1]hstack,split[p][q];[p]palettegen[pal];[q][pal]paletteuse')
 S.run(['ffmpeg','-hide_banner','-loglevel','error','-y',
        '-i',str(movies[0]),'-i',str(movies[1]),'-filter_complex',';'.join(filters),
-       '-loop','0',str(ROOT/'media/input-turning.gif')],check=True)
+       '-loop','0',str(BUILD/'input-turning.gif')],check=True)
