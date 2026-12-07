@@ -60,7 +60,8 @@ ignore the first movement after a pause or a large discontinuity.
 `python3 tests/ghostty_mouse.py` optionally compares physical pointer exit/re-entry
 with the previous bundled frontend, using a private Ghostty/Xvfb display.
 `python3 tests/ghostty_input.py` is the optional physical-key comparison under an
-isolated Ghostty/Xvfb display; it also records `media/input-turning.gif`. This optional
+isolated Ghostty/Xvfb display; it also records `engine/src/build-thurbox/input-turning.gif`,
+published as a release asset. This optional
 Linux test needs Ghostty, Xvfb, X11/XTest libraries and ffmpeg. Both tests need
 Python 3 and remove their temporary directories on exit; comparison clips remain
 in the ignored engine build directory.

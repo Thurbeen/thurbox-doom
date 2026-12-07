@@ -18,7 +18,7 @@ jobs:
       - name: Install gate dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y lua5.4 tmux sqlite3 ffmpeg make gcc unzip
+          sudo apt-get install -y lua5.4 tmux sqlite3 make gcc unzip
 
           mkdir -p "$RUNNER_TEMP/tools"
           curl -fsSL https://github.com/Thurbeen/thurbox/releases/download/v3.24.0/thurbox-v3.24.0-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/tools/thurbox.tar.gz"

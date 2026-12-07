@@ -3,10 +3,10 @@
 DOOM in a [thurbox](https://github.com/Thurbeen/thurbox) pane: a terminal DOOM
 engine, two WADs and the pane that runs them.
 
-![DOOM in thurbox's standalone Doom pane, in the Doom theme](media/demo.gif)
+![DOOM in thurbox's standalone Doom pane, in the Doom theme](https://github.com/Thurbeen/thurbox-doom/releases/download/v0.8.0/demo.gif)
 
 The demo is the pane in thurbox's built-in Doom theme: F5, then E1M1 and its
-automap. `bash demo/record.sh` re-records it from the committed state.
+automap.
 
 ## Install
 
@@ -132,8 +132,13 @@ Add `-cells` to force the text renderer thurbox uses.
 ## Develop
 
 - `bash scripts/check.sh` runs the gate: Lua syntax and formatting,
-  shellcheck, the demo media check, the engine and PTY input tests, the
-  no-engine panel test, and the isolated mod loading tests.
+  shellcheck, the no-committed-media check, the engine and PTY input tests,
+  the no-engine panel test, and the isolated mod loading tests.
+- Demo media live only in release assets, never in the repository.
+  `bash demo/record.sh /path/outside/repo/demo.gif` re-records the demo from
+  the committed state in the Doom theme and checks its size and gameplay with
+  `tests/demo_media.sh`. Publish it with
+  `gh release upload <tag> /path/outside/repo/demo.gif --clobber`.
 - `cd engine/src && make` rebuilds the engine. `engine/README.md` has its
   provenance, checksums and changes.
 

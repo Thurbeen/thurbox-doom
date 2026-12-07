@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# Check the committed recording at its delivered pixel size.
 set -euo pipefail
 
-REPO=$(cd "$(dirname "$0")/.." && pwd)
-GIF="$REPO/media/demo.gif"
+GIF=${1:?usage: tests/demo_media.sh <recording.gif>}
 read -r width height frames < <(ffprobe -v error -select_streams v:0 \
   -show_entries stream=width,height,nb_frames -of csv=s=x:p=0 "$GIF" | tr x ' ')
 if (( width < 1600 || height < 1100 )); then
@@ -16,8 +14,6 @@ if (( frames < 30 )); then
 fi
 echo "demo is ${width}x${height} with ${frames} frames"
 
-# Decode the delivered GIF, not the recording script. An unfocused DOOM pane
-# leaves the center of the right-hand viewport nearly one solid color.
 python3 - "$GIF" <<'PY'
 from collections import Counter
 import subprocess
