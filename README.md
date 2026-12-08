@@ -15,7 +15,8 @@ thurbox-cli mod install git+https://github.com/Thurbeen/thurbox-doom
 thurbox-cli mod check
 ```
 
-`thurbox-cli mod update` fetches a newer version.
+`thurbox-cli mod update` fetches a newer version. `RECIPE.md` tells the agent
+that installs the mod what it needs and offers.
 
 The mod carries binary game data, so install it from git as above. A bare
 `thurbox-cli mod install doom` fails: bare names reach only thurbox's examples.
@@ -133,7 +134,9 @@ Add `-cells` to force the text renderer thurbox uses.
 
 - `bash scripts/check.sh` runs the gate: Lua syntax and formatting,
   shellcheck, the no-committed-media check, the engine and PTY input tests,
-  the no-engine panel test, and the isolated mod loading tests.
+  the no-engine panel test, the isolated mod loading tests, and
+  `tests/recipe.sh`: mod.toml's [agent] and RECIPE.md follow thurbox's recipe
+  contract.
 - Demo media live only in release assets, never in the repository.
   `bash demo/record.sh /path/outside/repo/demo.gif` re-records the demo from
   the committed state in the Doom theme and checks its size and gameplay with

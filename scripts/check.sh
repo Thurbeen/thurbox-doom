@@ -10,7 +10,7 @@ done
 
 luac -p plugins/40_doom.lua
 stylua --check plugins/40_doom.lua
-shellcheck scripts/check.sh tests/smoke.sh tests/independence.sh tests/needs_program.sh tests/demo_media.sh tests/no_committed_media.sh demo/record.sh
+shellcheck scripts/check.sh tests/smoke.sh tests/independence.sh tests/recipe.sh tests/needs_program.sh tests/demo_media.sh tests/no_committed_media.sh demo/record.sh
 bash tests/no_committed_media.sh
 
 # The engine test writes this executable in the source directory. Keep any
@@ -31,3 +31,4 @@ python3 tests/fire_input.py
 bash tests/needs_program.sh
 bash tests/smoke.sh
 bash tests/independence.sh
+bash tests/recipe.sh
